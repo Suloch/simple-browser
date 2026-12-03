@@ -1,0 +1,34 @@
+[package]
+name = "simple-browser"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+# M0 spike dependency set. Versions match servoshell at Servo v0.8.0
+# (see specs/v0-plan.md §1, §8.4).
+[dependencies]
+egui = "=0.34.3"
+euclid = "0.22"
+egui-winit = { version = "=0.34.3", default-features = false, features = ["clipboard", "wayland"] }
+egui_glow = { version = "=0.34.3", features = ["winit"] }
+env_logger = "0.11"
+glow = "0.17.0"
+keyboard-types = "0.8.3"
+log = "0.4"
+percent-encoding = "2"
+rustls = { version = "0.23", features = ["aws-lc-rs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+servo = { version = "=0.8.0", default-features = false, features = ["bundled", "js_jit", "webgl"] }
+url = "2.5"
+winit = "0.30.13"
+
+# Cross-compile spike note: servoshell enables Servo's `no-wgl` (ANGLE) on
+# Windows, but mozangle's build script assumes a Windows host. The spike builds
+# without it and uses Servo's WGL path; revisit for production.
+
+# Local cross-compile workaround: strip target rustflags from cbindgen's nested
+# `cargo metadata`. See vendor/cbindgen and specs/m0-findings.md.
+[patch.crates-io]
+cbindgen = { path = "vendor/cbindgen" }

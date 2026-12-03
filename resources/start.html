@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simple-browser — Start</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    padding: 2.5rem 3rem;
+    background: #121216;
+    color: #d6dae2;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1 { margin: 0 0 0.25rem; font-size: 1.6rem; font-weight: 600; color: #eef1f6; }
+  .sub { margin: 0 0 2rem; color: #8c929e; }
+  h2 { margin: 2rem 0 0.6rem; font-size: 1rem; font-weight: 600; color: #9fc4ff; }
+  a { color: #8ab4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: #232430;
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.9em;
+  }
+  table { border-collapse: collapse; max-width: 46rem; width: 100%; }
+  th, td { text-align: left; padding: 0.35rem 0.75rem 0.35rem 0; vertical-align: top; }
+  th { color: #8c929e; font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr + tr td { border-top: 1px solid #24252e; }
+  .note { margin-top: 2.5rem; color: #6c7280; font-size: 0.9rem; }
+  ul.links { padding-left: 1.1rem; }
+</style>
+</head>
+<body>
+<h1>simple-browser</h1>
+<p class="sub">A keyboard-driven browser with a tmux-style window manager.</p>
+
+<h2>Pages</h2>
+<ul class="links">
+  <li><a href="https://servo.org/">Servo</a> — the web engine behind this browser</li>
+  <li><a href="https://example.com/">example.com</a> — a minimal test page</li>
+  <li><a href="https://developer.mozilla.org/">MDN Web Docs</a></li>
+  <li><a href="https://duckduckgo.com/">DuckDuckGo</a></li>
+</ul>
+
+<h2>Command prompt</h2>
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><code>:open &lt;url&gt;</code> / <code>:o</code></td><td>Load in the focused pane</td></tr>
+  <tr><td><code>:tabopen &lt;url&gt;</code> / <code>:t</code></td><td>Open in a new tab</td></tr>
+  <tr><td><code>:quit</code> / <code>:q</code></td><td>Exit</td></tr>
+</table>
+
+<h2>Keys</h2>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><code>o</code></td><td>Open URL</td></tr>
+  <tr><td><code>O</code></td><td>Open URL in a new tab</td></tr>
+  <tr><td><code>go</code></td><td>Edit the current URL</td></tr>
+  <tr><td><code>:</code></td><td>Command prompt</td></tr>
+  <tr><td><code>j k h l</code></td><td>Scroll (arrives in M2)</td></tr>
+  <tr><td><code>f</code></td><td>Link hints</td></tr>
+  <tr><td><code>;t</code> / <code>;T</code></td><td>Hint: open link in a new tab (focused / background)</td></tr>
+  <tr><td><code>F</code> / <code>;v</code> / <code>;s</code></td><td>Hint: open link in a new split (auto / side by side / stacked)</td></tr>
+</table>
+
+<h2>Window management (<code>`</code> prefix)</h2>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><code>` c</code></td><td>New tab</td></tr>
+  <tr><td><code>` n</code> / <code>` p</code></td><td>Next / previous tab</td></tr>
+  <tr><td><code>` 0</code>–<code>` 9</code></td><td>Go to tab by index</td></tr>
+  <tr><td><code>` &amp;</code></td><td>Close tab</td></tr>
+  <tr><td><code>` %</code> / <code>` "</code></td><td>Split side by side / stacked</td></tr>
+  <tr><td><code>` f</code> / <code>` g</code></td><td>New tab floating / global floating pane</td></tr>
+  <tr><td><code>` F</code> / <code>` G</code></td><td>Float / re-tile a pane; move a float between tab and global</td></tr>
+  <tr><td><code>` W</code> / <code>` m</code></td><td>Show/hide floats; Move mode</td></tr>
+  <tr><td><code>` ?</code></td><td>Show window-management help</td></tr>
+</table>
+
+<p class="note">v0 prototype. Tiled panes, tabs, hints and floating panes are
+available. Press <code>?</code> for page-navigation help and `` `? `` for
+window-management help.</p>
+</body>
+</html>

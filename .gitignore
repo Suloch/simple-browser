@@ -1,0 +1,10 @@
+# Cargo build artifacts
+/target
+
+# Logs and local tooling state
+*.log
+.sessions/
+.claude/settings.local.json
+
+# OS metadata
+.DS_Store
